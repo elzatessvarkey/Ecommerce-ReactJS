@@ -7,23 +7,33 @@ import './HomePage.css'
 export function HomePage() {
 
 const [products, setProducts] = useState([]);
+const [cart, setCart] = useState([]);
 
 useEffect(() => {
 
-  axios.get('http://localhost:5000/api/products')
+  axios.get('/api/products')
     .then((response) => {
       setProducts(response.data.data);
     })
     .catch((error) => {
       console.error('Error fetching products:', error);
     });
+
+  axios.get('/api/cart-items')
+    .then((response) => {
+      setCart(response.data.data);
+    })
+    .catch((error) => {
+      console.error('Error fetching cart items:', error);
+    });
+
   }, []);
 
   return (
     <>
       <title>Ecommerce Project</title>
       <link rel="icon" type="image/svg+xml" href="/home-favicon.png" />
-      <Header />
+      <Header cart={cart}/>
       <div className="home-page">
         <div className="products-grid">
           {products.map((product) => {
