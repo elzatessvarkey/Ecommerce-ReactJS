@@ -4,6 +4,12 @@ import { products } from '../../starting_code/data/products'
 import './HomePage.css'
 
 export function HomePage() {
+
+  fetch('http://localhost:5000/api/products')
+    .then(response => response.json())
+    .then(data => console.log(data))
+    .catch(error => console.error('Error fetching products:', error));
+
   return (
     <>
       <title>Ecommerce Project</title>

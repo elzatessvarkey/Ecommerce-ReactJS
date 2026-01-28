@@ -1,4 +1,5 @@
 import express from 'express';
+import cors from 'cors';
 import apiRoutes from './routes/api.routes.js';
 import errorHandler from './middlewares/error.middleware.js';
 import sequelize from './config/database.js';
@@ -74,6 +75,9 @@ const seedDefaultData = async () => {
 })();
 
 // Global Middlewares
+app.use(cors({
+  origin: 'http://localhost:5173'
+}));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
