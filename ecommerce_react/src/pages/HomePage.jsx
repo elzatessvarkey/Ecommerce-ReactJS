@@ -4,10 +4,9 @@ import { Header } from '../components/Header'
 import CheckmarkIcon from '../assets/images/icons/checkmark.png';
 import './HomePage.css'
 
-export function HomePage() {
+export function HomePage({ cart }) {
 
 const [products, setProducts] = useState([]);
-const [cart, setCart] = useState([]);
 
 useEffect(() => {
 
@@ -18,15 +17,6 @@ useEffect(() => {
     .catch((error) => {
       console.error('Error fetching products:', error);
     });
-
-  axios.get('/api/cart-items')
-    .then((response) => {
-      setCart(response.data.data);
-    })
-    .catch((error) => {
-      console.error('Error fetching cart items:', error);
-    });
-
   }, []);
 
   return (
