@@ -1,14 +1,23 @@
+import axios from 'axios'
+import { useEffect, useState } from 'react';
 import { Header } from '../components/Header'
 import CheckmarkIcon from '../assets/images/icons/checkmark.png';
-import { products } from '../../starting_code/data/products'
 import './HomePage.css'
 
 export function HomePage() {
 
-  fetch('http://localhost:5000/api/products')
-    .then(response => response.json())
-    .then(data => console.log(data))
-    .catch(error => console.error('Error fetching products:', error));
+const [products, setProducts] = useState([]);
+
+useEffect(() => {
+
+  axios.get('http://localhost:5000/api/products')
+    .then((response) => {
+      setProducts(response.data.data);
+    })
+    .catch((error) => {
+      console.error('Error fetching products:', error);
+    });
+  }, []);
 
   return (
     <>
