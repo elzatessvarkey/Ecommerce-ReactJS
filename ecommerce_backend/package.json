@@ -1,0 +1,33 @@
+{
+  "name": "ecommerce_backend_mine",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "zip": "node scripts/createZip.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "fuse.js": "^7.1.0",
+    "mysql2": "^3.16.2",
+    "pg": "^8.17.2",
+    "sequelize": "^6.37.7",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.2",
+    "archiver": "^7.0.1",
+    "eslint": "^9.39.2",
+    "nodemon": "^3.1.11"
+  }
+}
