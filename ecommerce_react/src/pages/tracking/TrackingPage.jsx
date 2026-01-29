@@ -25,7 +25,6 @@ export function TrackingPage({ cart }) {
         return null;
     }
 
-    console.log(order)
     const orderProduct = order.products.find((orderProduct) => {
         return orderProduct.productId === productId;
     });
