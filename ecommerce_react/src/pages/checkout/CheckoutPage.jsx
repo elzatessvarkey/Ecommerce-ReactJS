@@ -11,22 +11,19 @@ export function CheckoutPage({ cart }) {
     const [paymentSummary, setPaymentSummary] = useState(null);
 
     useEffect(() => {
-        axios.get('/api/delivery-options?expand=estimatedDeliveryTime')
-          .then((response) => {
-            setDeliveryOptions(response.data.data);
-          })
-          .catch((error) => {
-            console.error('Error fetching delivery options:', error);
-          });   
+        const fetchCheckoutData = async () => {
+            try {
+                let response = await axios.get('/api/delivery-options?expand=estimatedDeliveryTime');
+                setDeliveryOptions(response.data.data);
 
-        axios.get('/api/payment-summary')
-          .then((response) => {
-            setPaymentSummary(response.data.data);
-          })
-          .catch((error) => {
-            console.error('Error fetching payment summary:', error);
-          });
-        }, []);
+                response = await axios.get('/api/payment-summary');
+                setPaymentSummary(response.data.data);
+            } catch (error) {
+                console.error('Error fetching checkout data:', error);
+            }
+        };
+        fetchCheckoutData();
+    }, []);
 
     return(
     <>

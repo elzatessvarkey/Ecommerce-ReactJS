@@ -10,13 +10,11 @@ const [products, setProducts] = useState([]);
 
 useEffect(() => {
 
-  axios.get('/api/products')
-    .then((response) => {
-      setProducts(response.data.data);
-    })
-    .catch((error) => {
-      console.error('Error fetching products:', error);
-    });
+  const fetchHomeData = async () => {
+    const response = await axios.get('/api/products');
+    setProducts(response.data.data);
+  }
+  fetchHomeData();
   }, []);
 
   return (
