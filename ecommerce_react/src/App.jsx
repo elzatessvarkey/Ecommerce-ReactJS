@@ -8,6 +8,8 @@ import { TrackingPage } from './pages/tracking/TrackingPage'
 import { NotFoundPage } from './pages/notFoundPages/NotFoundPage';
 import './App.css'
 
+window.axios = axios;
+
 function App() {
 
   const [cart, setCart] = useState([]);

@@ -13,7 +13,7 @@ export function OrderDetailsGrid({ order, loadCart }) {
     const addToCartAgain = async() => {
         await axios.post('/api/cart-items', {
             productId: orderProducts.productDetails.id,
-            quantity: orderProducts.quantity
+            quantity: 1
         });
         await loadCart();
     }
