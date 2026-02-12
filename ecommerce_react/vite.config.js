@@ -14,4 +14,7 @@ export default defineConfig({
       }
     },
   },
+  build: {
+    outDir: '../ecommerce_backend/dist'
+  }
 })
